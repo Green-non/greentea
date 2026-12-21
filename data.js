@@ -449,9 +449,7 @@ window.SITE = {
           { name: "매력", value: 99 },
           { name: "운",   value: 40 }
         ],
-        faction: "가족",
-        faction: "이카루스",
-
+        faction: ["가족", "이카루스"],
         tabs: [
           {
             name: "프로필",
@@ -631,6 +629,56 @@ window.SITE = {
       },
       {
         id: "char4",
+        name: "카무이/神威",
+        en: "KAMUI",
+        tag: "SS-03",
+        subtitle: "",
+        desc: "",
+        thumb: "",
+        standingSize: 920,
+        color: "",
+        standing: [
+          { label: "기본", image: "kamui.png", thumb: "" }
+        ],
+        stats: [],
+        faction: "가족",
+        tabs: [
+          {
+            name: "프로필",
+            sections: [
+              { title: "기본 정보", en: "INFORMATION", rows: [
+                ["나이", "1000+세"],
+                ["키", "192cm"]
+              ] },
+                ]
+          },
+          {
+            name: "관계",
+            auto: true,
+            sections: []
+          },
+          {
+            name: "프롬프트",
+            sections: [
+              { title: "프롬프트",
+                en: "PROMPT",
+                text: "외형\n1male, handsome mature man, early 30s appearance, youthful but mature facial features, refined masculine face, attractive mature beauty, slightly defined jawline, subtle cheekbone definition, long black hair, thick abundant hair, voluminous natural waves, loose soft curls, thick trident-shaped bangs, loose sidelocks, high voluminous ponytail tied with red cord, hair tips dissolving into dark smoke, black eyes, horizontally elongated eyes, level eye corners, sharp defined eyelids, stern stoic expression, prominent diagonal scar below the ear extending along the side of the jaw, broad shoulders, solid muscular build\n\n네거티브\nteenage boy, young boy, childlike face, baby face, childish features, overly youthful appearance, elderly man, old man, wrinkles, deep wrinkles, beard, mustache, stubble, rugged ugly face, exaggerated square jaw, overly bulky face, upturned eyes, droopy eyes, round eyes, tight curls, afro hair, sparse hair"              
+              }
+            ]
+          },
+          {
+            name: "갤러리",
+            sections: [
+              { title: "", en: "", columns: 3, images: [
+                { image: ""},
+                { image: ""}
+              ] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "char5",
         name: "코하쿠/琥珀",
         en: "KOHAKU",
         tag: "No-02",
@@ -680,9 +728,9 @@ window.SITE = {
         ]
       },
       {
-        id: "char5",
-        name: "카구라/神楽",
-        en: "KAGURA",
+        id: "char6",
+        name: "카에데/楓",
+        en: "KAEDE",
         tag: "No-03",
         subtitle: "",
         desc: "",
@@ -690,7 +738,7 @@ window.SITE = {
         standingSize: 920,
         color: "",
         standing: [
-          { label: "기본", image: "kagura.png", thumb: "" }
+          { label: "기본", image: "kaede.png", thumb: "" }
         ],
         stats: [],
         faction: "자매",
