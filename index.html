@@ -866,19 +866,35 @@
       });
       if (pairCards.length) { wrap.appendChild(relGroup('Pair', pairCards)); hasAny = true; }
 
-      /* 2) 같은 진영 : faction 이 같은 캐릭터 자동으로 모으기 */
-      if (c.faction) {
+            /* 2) 같은 진영 : faction 이 같은 캐릭터 자동으로 모으기 */
+      var myFactions = Array.isArray(c.faction)
+        ? c.faction
+        : (c.faction ? [c.faction] : []);
+
+      myFactions.forEach(function (faction) {
         var facCards = [];
+
         LIST.forEach(function (o, i) {
           var oid = charId(o, i);
-          if (oid === myId || o.faction !== c.faction) return;
+          if (oid === myId) return;
+
+          var otherFactions = Array.isArray(o.faction)
+            ? o.faction
+            : (o.faction ? [o.faction] : []);
+
+          if (otherFactions.indexOf(faction) === -1) return;
+
           facCards.push(relCard({
             name: o.name, sub: o.en || '', thumb: thumbOf(o),
             label: o.tag || '', href: '#oc/' + encodeURIComponent(oid), go: '프로필 보기'
           }));
         });
-        if (facCards.length) { wrap.appendChild(relGroup(c.faction, facCards)); hasAny = true; }
-      }
+
+        if (facCards.length) {
+          wrap.appendChild(relGroup(faction, facCards));
+          hasAny = true;
+        }
+      });
 
       return hasAny ? wrap : null;
     }
